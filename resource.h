@@ -21,6 +21,7 @@
 #define IDS_WINSECURITY       128
 #define IDS_ENTERNEWCREDS     129
 #define IDS_SIGNIN            130
+#define IDS_PASSWORD          13001
 
 #define UIFILE_LOGON 70
 #define UIFILE_LOGON2 71

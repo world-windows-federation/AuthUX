@@ -473,6 +473,14 @@ HRESULT CDUIUserTileElement::_CreateEditField(int index, DirectUI::Element* Pare
 	Microsoft::WRL::Wrappers::HString content;
 	RETURN_IF_FAILED(editFieldData->get_Content(content.ReleaseAndGetAddressOf()));
 
+	wchar_t localizedPasswordLabel[128] = {};
+	const wchar_t* fieldLabel = label.GetRawBuffer(nullptr);
+	if (bIsPasswordField &&
+		LoadStringW(HINST_THISCOMPONENT, IDS_PASSWORD, localizedPasswordLabel, ARRAYSIZE(localizedPasswordLabel)))
+	{
+		fieldLabel = localizedPasswordLabel;
+	}
+
 	RETURN_IF_FAILED(restrictedEdit->SetAccessible(true));
 	RETURN_IF_FAILED(restrictedEdit->SetAccRole(42));
 	RETURN_IF_FAILED(restrictedEdit->SetAccName(content.GetRawBuffer(nullptr)));
@@ -480,9 +488,9 @@ HRESULT CDUIUserTileElement::_CreateEditField(int index, DirectUI::Element* Pare
 	if (bIsPasswordField)
 		RETURN_IF_FAILED(restrictedEdit->SetAccValue(content.GetRawBuffer(nullptr)));
 
-	StringStringAllocCopy(label.GetRawBuffer(nullptr), &restrictedEdit->m_hintText);
+	StringStringAllocCopy(fieldLabel, &restrictedEdit->m_hintText);
 
-	LOG_HR_MSG(E_FAIL,"Creating Edit field %s\n",label.GetRawBuffer(0));
+	LOG_HR_MSG(E_FAIL,"Creating Edit field %s\n",fieldLabel);
 
 	const wchar_t* textClass = L"ClearTextEdit";
 	if (bIsPasswordField)

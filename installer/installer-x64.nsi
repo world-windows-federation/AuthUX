@@ -53,6 +53,7 @@ ManifestSupportedOS all
 !insertmacro LANG_LOAD "Italian"
 !insertmacro LANG_LOAD "Korean"
 !insertmacro LANG_LOAD "Japanese"
+!insertmacro LANG_LOAD "TradChinese"
 
 Section "AuthUX" AuthUX
 	SectionIn RO
